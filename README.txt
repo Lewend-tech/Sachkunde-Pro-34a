@@ -1,0 +1,5 @@
+Hector ShiftPlan — initial integration package, not production certified.
+1. Create a Supabase project in an EU region. Run setup.sql once in SQL Editor.
+2. Disable public signup. Create/invite users in Authentication > Users. For each user add a profiles row using SQL Editor: insert into public.profiles(id,name,role) values ('USER_UUID','Name','employee'); use admin for exactly two authorized managers. Never put passwords or service_role keys in public files.
+3. Set project URL and publishable/anon key in config.js. Upload index.html, style.css, app.js, config.js, logo.webp to approved hosting. Do not upload employee records.
+4. Test with two dummy admins and two dummy employees, including direct API access denial, confirmation, and shift edits. Obtain company approval, DPA and privacy review before real data. Email invitations require configured email delivery; automatic shift notification is not implemented. Employee creation currently uses Supabase dashboard, not app. Monthly hours, PDF, audit trail and rest checks not implemented. Overnight shifts use start date. One shift per employee per date. No live backend test performed.
